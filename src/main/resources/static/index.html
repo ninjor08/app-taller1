@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>registro de exploracion</title>
+</head>
+<body>
+<h2>registro de exploracion - ishedar petroleum</h2>
+
+<form id="formExploracion">
+    <label>fecha de exploracion:</label><br>
+    <input type="date" id="fecha_exploracion" required><br><br>
+
+    <label>volumen estimado:</label><br>
+    <input type="number" step="0.01" id="volumen_estimado" required><br><br>
+
+    <label>observaciones:</label><br>
+    <input type="text" id="observaciones" required><br><br>
+
+    <label>id pozo:</label><br>
+    <input type="number" id="id_pozo" required><br><br>
+
+    <label>id tecnico:</label><br>
+    <input type="number" id="id_tecnico" required><br><br>
+
+    <label>id equipo:</label><br>
+    <input type="number" id="id_equipo" required><br><br>
+
+    <button type="submit">guardar exploracion</button>
+</form>
+
+<p id="mensaje"></p>
+
+<script>
+    document.getElementById("formExploracion").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const data = {
+            fechaExploracion: document.getElementById("fecha_exploracion").value,
+            volumenEstimado: parseFloat(document.getElementById("volumen_estimado").value),
+            observaciones: document.getElementById("observaciones").value,
+            idPozo: parseInt(document.getElementById("id_pozo").value),
+            idTecnico: parseInt(document.getElementById("id_tecnico").value),
+            idEquipo: parseInt(document.getElementById("id_equipo").value)
+        };
+
+        try {
+            const response = await fetch("http://localhost:8080/exploraciones", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                document.getElementById("mensaje").textContent = "exploracion registrada correctamente";
+                document.getElementById("formExploracion").reset();
+            } else {
+                document.getElementById("mensaje").textContent = "error al registrar la exploracion";
+            }
+        } catch (error) {
+            document.getElementById("mensaje").textContent = "no se pudo conectar con el backend";
+        }
+    });
+</script>
+</body>
+</html>
+
